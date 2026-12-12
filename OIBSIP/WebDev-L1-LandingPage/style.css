@@ -1,0 +1,33 @@
+:root{--ink:#1d2540;--paper:#f6f7fb;--sun:#f2a93b;--mist:#e3e7f2;--max:1080px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Source Serif 4',serif;font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--paper)}
+h1,h2,h3,.logo,.btn,nav a{font-family:'Bricolage Grotesque',sans-serif}
+a{color:inherit}
+.nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 5%;background:var(--ink);color:var(--paper)}
+.logo{font-weight:700;font-size:1.25rem;text-decoration:none}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover,nav a:focus-visible{color:var(--sun)}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:3rem;align-items:center;max-width:var(--max);margin:0 auto;padding:5rem 5%}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;font-weight:700;margin-bottom:1.25rem}
+.sub{font-size:1.2rem;max-width:34em;margin-bottom:2rem}
+.btn{display:inline-block;background:var(--sun);color:var(--ink);font-weight:700;padding:.9rem 1.6rem;border-radius:6px;text-decoration:none}
+.btn:hover,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero-card{background:var(--ink);color:var(--paper);padding:2.5rem 2rem;border-radius:12px}
+.big{font-family:'Bricolage Grotesque',sans-serif;font-size:3rem;font-weight:700;color:var(--sun);line-height:1.1}
+.section{padding:4rem 5%}
+.section>*{max-width:var(--max);margin-left:auto;margin-right:auto}
+.alt{background:var(--mist)}
+h2{font-size:2rem;margin-bottom:1.5rem}
+h3{font-size:1.2rem;margin-bottom:.5rem}
+.wide{max-width:42em!important;margin-left:0!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+article,blockquote{background:#fff;padding:1.5rem;border-left:4px solid var(--sun)}
+blockquote cite{display:block;margin-top:.75rem;font-style:normal;font-weight:600}
+.footer{background:var(--ink);color:var(--paper);padding:3rem 5% 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.footer h2{font-size:1.5rem}
+.social{display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-start}
+.social a:hover{color:var(--sun)}
+.copy{grid-column:1/-1;font-size:.9rem;opacity:.75}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:3rem 5%}.footer{grid-template-columns:1fr}}

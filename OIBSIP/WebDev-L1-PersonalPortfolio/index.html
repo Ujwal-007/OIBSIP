@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ujwal Puri | Cloud Engineer & MERN Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Ujwal Puri, a B.Sc. CSIT student building on AWS and with the MERN stack."
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23f59300' text-anchor='middle'%3EUP%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---------- Branding: one palette, two font families ---------- */
+      :root {
+        --ink: #0f172a; /* headings, buttons, footer */
+        --text: #334155; /* body copy */
+        --muted: #64748b;
+        --paper: #f8fafc; /* page background */
+        --card: #ffffff;
+        --line: #e2e8f0;
+        --cloud: #f59300; /* AWS orange: cloud work */
+        --cloud-d: #b45309; /* darker orange for text on white */
+        --mern: #0891b2; /* cyan: MERN work */
+        --radius: 16px;
+        --head: "Space Grotesk", system-ui, sans-serif;
+        --body: "IBM Plex Sans", system-ui, sans-serif;
+        --shadow:
+          0 1px 2px rgba(15, 23, 42, 0.06),
+          0 10px 30px -12px rgba(15, 23, 42, 0.18);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 76px;
+      } /* smooth scroll between sections */
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--text);
+        font: 400 1.05rem/1.7 var(--body);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--head);
+        color: var(--ink);
+        line-height: 1.15;
+        margin: 0;
+      }
+      a {
+        color: inherit;
+      }
+      img,
+      svg {
+        max-width: 100%;
+      }
+      .wrap {
+        width: min(1120px, 92%);
+        margin-inline: auto;
+      }
+      :focus-visible {
+        outline: 3px solid var(--mern);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+        top: 8px;
+        background: var(--ink);
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 8px;
+        z-index: 100;
+      }
+      .skip:focus {
+        left: 8px;
+      }
+
+      /* ---------- Header + navigation (works without JavaScript) ---------- */
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(248, 250, 252, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .logo {
+        font: 700 1.15rem var(--head);
+        color: var(--ink);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo b {
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: var(--ink);
+        color: var(--cloud);
+        font-size: 0.9rem;
+      }
+      nav ul {
+        display: flex;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      nav a {
+        display: block;
+        padding: 8px 14px;
+        border-radius: 999px;
+        font: 500 0.95rem var(--head);
+        color: var(--text);
+        text-decoration: none;
+        transition:
+          background 0.25s,
+          color 0.25s;
+      }
+      nav a:hover {
+        background: var(--ink);
+        color: #fff;
+      }
+      .nav-toggle {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .burger {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .burger span {
+        display: block;
+        width: 20px;
+        height: 2px;
+        background: var(--ink);
+        transition:
+          transform 0.3s,
+          opacity 0.3s;
+      }
+      .nav-toggle:focus-visible + .burger {
+        outline: 3px solid var(--mern);
+        outline-offset: 3px;
+      }
+      .nav-toggle:checked + .burger span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .nav-toggle:checked + .burger span:nth-child(2) {
+        opacity: 0;
+      }
+      .nav-toggle:checked + .burger span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 26px;
+        border-radius: 999px;
+        font: 500 1rem var(--head);
+        text-decoration: none;
+        border: 2px solid var(--ink);
+        transition:
+          transform 0.3s,
+          background 0.3s,
+          color 0.3s,
+          box-shadow 0.3s;
+      }
+      .btn.solid {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn.solid:hover {
+        background: var(--cloud);
+        border-color: var(--cloud);
+        color: var(--ink);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 26px -10px var(--cloud);
+      }
+      .btn.line {
+        background: transparent;
+        color: var(--ink);
+      }
+      .btn.line:hover {
+        background: var(--ink);
+        color: #fff;
+        transform: translateY(-3px);
+      }
+
+      /* ---------- 1. Hero ---------- */
+      .hero {
+        padding: 72px 0 88px;
+        background:
+          linear-gradient(var(--line) 1px, transparent 1px) 0 0/44px 44px,
+          linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0/44px 44px,
+          var(--paper);
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+        align-items: center;
+      }
+      .eyebrow {
+        font: 500 0.95rem var(--head);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--cloud-d);
+        margin: 0 0 14px;
+      }
+      .hero h1 {
+        font-size: clamp(3rem, 8vw, 5.6rem);
+        letter-spacing: -0.04em;
+      }
+      .hero h1 span {
+        background: linear-gradient(90deg, var(--cloud), var(--mern));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .role {
+        font: 500 clamp(1.2rem, 2.6vw, 1.7rem) var(--head);
+        color: var(--ink);
+        margin: 14px 0 0;
+      }
+      .role em {
+        font-style: normal;
+        color: var(--cloud-d);
+      }
+      .role i {
+        font-style: normal;
+        color: var(--mern);
+      }
+      .lead {
+        max-width: 50ch;
+        margin: 18px 0 0;
+        font-size: 1.12rem;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        margin-top: 30px;
+      }
+      .where {
+        margin: 26px 0 0;
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+      .avatar-wrap {
+        position: relative;
+        justify-self: center;
+        width: min(340px, 80vw);
+      }
+      .ring {
+        padding: 7px;
+        border-radius: 50%;
+        background: conic-gradient(
+          from 200deg,
+          var(--cloud),
+          var(--mern),
+          var(--cloud)
+        );
+        box-shadow: var(--shadow);
+      }
+      .avatar {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 30%, #1e293b, var(--ink));
+        overflow: hidden;
+        object-fit: cover;
+        object-position: center 20%;
+      }
+      .badge {
+        position: absolute;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font: 700 0.85rem var(--head);
+        background: var(--card);
+        box-shadow: var(--shadow);
+        border: 1px solid var(--line);
+      }
+      .badge.a {
+        top: 8%;
+        right: -4%;
+        color: var(--cloud-d);
+      }
+      .badge.b {
+        bottom: 12%;
+        left: -6%;
+        color: var(--mern);
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(24px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .hero .wrap > * {
+        animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .hero .wrap > *:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+
+      /* ---------- Shared section styles ---------- */
+      section {
+        padding: 88px 0;
+      }
+      .label {
+        font: 500 0.85rem var(--head);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--cloud-d);
+        margin: 0 0 10px;
+      }
+      .title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        letter-spacing: -0.03em;
+      }
+      .alt {
+        background: var(--card);
+        border-block: 1px solid var(--line);
+      }
+
+      /* ---------- 2. About ---------- */
+      .about {
+        display: grid;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 40px;
+        margin-top: 30px;
+        align-items: start;
+      }
+      .about p {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+      .facts {
+        margin: 0;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+      }
+      .facts div + div {
+        margin-top: 16px;
+      }
+      .facts dt {
+        font: 500 0.8rem var(--head);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .facts dd {
+        margin: 2px 0 0;
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      /* ---------- 3. Skills: visual grid ---------- */
+      .skill-groups {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        gap: 24px;
+        margin-top: 34px;
+      }
+      .group {
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--card);
+        box-shadow: var(--shadow);
+        border-top: 5px solid var(--c);
+      }
+      .group.cloud {
+        --c: var(--cloud);
+      }
+      .group.mern {
+        --c: var(--mern);
+      }
+      .group.tools {
+        --c: var(--ink);
+      }
+      .group h3 {
+        font-size: 1.2rem;
+      }
+      .group ul {
+        list-style: none;
+        margin: 18px 0 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .group li {
+        padding: 8px 14px;
+        border-radius: 10px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        font: 500 0.92rem var(--head);
+        color: var(--ink);
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+      }
+      .group li:hover {
+        transform: translateY(-3px);
+        border-color: var(--c);
+      }
+
+      /* ---------- 4. Projects ---------- */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+        gap: 24px;
+        margin-top: 34px;
+      }
+      .card {
+        --c: var(--cloud);
+        display: flex;
+        flex-direction: column;
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--card);
+        box-shadow: var(--shadow);
+        transition:
+          transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.45s;
+      }
+      .card.mern {
+        --c: var(--mern);
+      }
+      .card:hover {
+        transform: translateY(-8px);
+        box-shadow:
+          0 0 0 2px var(--c),
+          0 22px 40px -22px var(--c);
+      }
+      .kind {
+        font: 700 0.75rem var(--head);
+        letter-spacing: 0.16em;
+        color: var(--c);
+      }
+      .card.cloud .kind {
+        color: var(--cloud-d);
+      }
+      .card h3 {
+        font-size: 1.3rem;
+        margin: 8px 0 10px;
+      }
+      .card p {
+        margin: 0;
+        flex: 1;
+        font-size: 0.98rem;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        list-style: none;
+        padding: 0;
+        margin: 18px 0;
+      }
+      .tags li {
+        padding: 3px 11px;
+        border-radius: 999px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        font: 500 0.78rem var(--head);
+        color: var(--text);
+      }
+      .repo {
+        font: 500 0.98rem var(--head);
+        color: var(--ink);
+        text-decoration: none;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .repo::after {
+        content: "→";
+        transition: transform 0.3s;
+      }
+      .repo:hover {
+        color: var(--c);
+      }
+      .card.cloud .repo:hover {
+        color: var(--cloud-d);
+      }
+      .repo:hover::after {
+        transform: translateX(6px);
+      }
+      .more {
+        margin-top: 30px;
+      }
+
+      /* ---------- 5. Contact ---------- */
+      .contact {
+        background: var(--ink);
+        color: #cbd5e1;
+      }
+      .contact .title {
+        color: #fff;
+      }
+      .contact .label {
+        color: var(--cloud);
+      }
+      .contact p {
+        max-width: 54ch;
+      }
+      .who {
+        margin-top: 28px;
+        font: 700 1.5rem var(--head);
+        color: #fff;
+      }
+      .mail {
+        display: inline-block;
+        margin-top: 4px;
+        font: 500 clamp(1.1rem, 3vw, 1.5rem) var(--head);
+        color: var(--cloud);
+        text-underline-offset: 6px;
+      }
+      .mail:hover {
+        color: #fff;
+      }
+      .icons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        list-style: none;
+        padding: 0;
+        margin: 34px 0 0;
+      }
+      .icons a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        width: 92px;
+        padding: 18px 8px 14px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        text-decoration: none;
+        font: 500 0.85rem var(--head);
+        color: #cbd5e1;
+        transition:
+          transform 0.4s,
+          background 0.3s,
+          border-color 0.3s;
+      }
+      .icons a:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 255, 0.07);
+        border-color: var(--cloud);
+        color: #fff;
+      }
+      .icons svg {
+        width: 30px;
+        height: 30px;
+      }
+
+      footer {
+        background: #0a101f;
+        color: #94a3b8;
+        text-align: center;
+        padding: 26px 0;
+        font-size: 0.92rem;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 900px) {
+        .hero .wrap,
+        .about {
+          grid-template-columns: 1fr;
+        }
+        .avatar-wrap {
+          order: -1;
+          width: min(260px, 70vw);
+        }
+        .hero {
+          padding-top: 44px;
+        }
+      }
+      @media (max-width: 760px) {
+        .burger {
+          display: flex;
+        }
+        nav {
+          position: relative;
+        }
+        nav ul {
+          display: none;
+          position: absolute;
+          right: 0;
+          top: 56px;
+          flex-direction: column;
+          gap: 2px;
+          min-width: 210px;
+          padding: 10px;
+          background: var(--card);
+          border: 1px solid var(--line);
+          border-radius: var(--radius);
+          box-shadow: var(--shadow);
+        }
+        .nav-toggle:checked ~ ul {
+          display: flex;
+        }
+        nav a {
+          border-radius: 10px;
+        }
+        section {
+          padding: 64px 0;
+        }
+      }
+      @media (max-width: 420px) {
+        .cta .btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .icons a {
+          width: calc(50% - 8px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- SVG icon sprite (referenced with <use>) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.6 7H4v.8l8 5.6 8-5.6V7h-.6L12 12.2z"
+        />
+      </symbol>
+      <symbol id="i-in" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+        />
+      </symbol>
+      <symbol id="i-gh" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
+        />
+      </symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+        />
+      </symbol>
+      <symbol id="i-ig" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4.2" />
+        </g>
+        <circle cx="17.4" cy="6.6" r="1.3" fill="currentColor" />
+      </symbol>
+    </svg>
+
+    <header class="top">
+      <div class="wrap bar">
+        <a class="logo" href="#home" aria-label="Ujwal Puri, back to top"
+          ><b>UP</b>Ujwal Puri</a
+        >
+        <nav aria-label="Main">
+          <input
+            type="checkbox"
+            id="menu"
+            class="nav-toggle"
+            aria-label="Open menu"
+          />
+          <label for="menu" class="burger" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></label>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- 1. PROFILE / HERO -->
+      <section
+        class="hero"
+        id="home"
+        aria-labelledby="hero-title"
+        style="padding-bottom: 88px"
+      >
+        <div class="wrap">
+          <div>
+            <p class="eyebrow">Hello, I’m</p>
+            <h1 id="hero-title"><span>Ujwal Puri</span></h1>
+            <p class="role">
+              <em>Cloud Engineer</em> &amp; <i>MERN Developer</i>
+            </p>
+            <p class="lead">
+              I build and secure systems on AWS, and the web apps that run on
+              them.
+            </p>
+            <div class="cta">
+              <a class="btn solid" href="#projects">View my projects</a>
+              <a class="btn line" href="#contact">Get in touch</a>
+            </div>
+            <p class="where">
+              Bhaktapur, Nepal · B.Sc. CSIT, Samriddhi College
+            </p>
+          </div>
+
+          <div class="avatar-wrap">
+            <div class="ring">
+              <img class="avatar" src="ujwal.jpeg" alt="Ujwal Puri" />
+            </div>
+            <span class="badge a">AWS</span><span class="badge b">MERN</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ABOUT ME (3 sentences) -->
+      <section class="alt" id="about" aria-labelledby="about-title">
+        <div class="wrap">
+          <p class="label">About me</p>
+          <h2 class="title" id="about-title">A bit about me</h2>
+          <div class="about">
+            <p>
+              I’m a final-semester B.Sc. CSIT student at Samriddhi College
+              (Tribhuvan University), based in Bhaktapur, Nepal. I build and
+              secure systems on AWS and create full-stack apps with the MERN
+              stack. I enjoy turning messy problems into reliable, automated
+              systems, and I’m looking for a cloud or full-stack role where I
+              can keep learning.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Based in</dt>
+                <dd>Bhaktapur, Nepal</dd>
+              </div>
+              <div>
+                <dt>Studying</dt>
+                <dd>B.Sc. CSIT · Tribhuvan University</dd>
+              </div>
+              <div>
+                <dt>Focus</dt>
+                <dd>AWS · MERN · RAG</dd>
+              </div>
+              <div>
+                <dt>Open to</dt>
+                <dd>Internships &amp; junior roles</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SKILLS -->
+      <section id="skills" aria-labelledby="skills-title">
+        <div class="wrap">
+          <p class="label">Skills</p>
+          <h2 class="title" id="skills-title">What I work with</h2>
+          <div class="skill-groups">
+            <div class="group cloud">
+              <h3>Cloud &amp; DevOps</h3>
+              <ul>
+                <li>AWS</li>
+                <li>Microservices</li>
+                <li>CI/CD</li>
+                <li>IAM &amp; Security</li>
+                <li>Data Pipelines</li>
+                <li>Cloud Operations</li>
+              </ul>
+            </div>
+            <div class="group mern">
+              <h3>Full-stack (MERN)</h3>
+              <ul>
+                <li>MongoDB</li>
+                <li>Express.js</li>
+                <li>React</li>
+                <li>Node.js</li>
+                <li>REST APIs</li>
+                <li>JavaScript</li>
+              </ul>
+            </div>
+            <div class="group tools">
+              <h3>Languages &amp; tools</h3>
+              <ul>
+                <li>Python</li>
+                <li>HTML5 &amp; CSS3</li>
+                <li>Git &amp; GitHub</li>
+                <li>Linux</li>
+                <li>Networking</li>
+                <li>RAG</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PROJECTS -->
+      <section class="alt" id="projects" aria-labelledby="projects-title">
+        <div class="wrap">
+          <p class="label">Projects</p>
+          <h2 class="title" id="projects-title">Things I’ve built</h2>
+          <div class="cards">
+            <article class="card mern">
+              <span class="kind">MERN</span>
+              <h3>DocChat RAG</h3>
+              <p>
+                A chat app that answers questions from your own documents, using
+                retrieval-augmented generation so replies stay grounded in the
+                uploaded text.
+              </p>
+              <ul class="tags">
+                <li>MERN</li>
+                <li>RAG</li>
+                <li>LLM</li>
+              </ul>
+              <a
+                class="repo"
+                href="https://github.com/Ujwal-007/Docchat-rag-mern"
+                target="_blank"
+                rel="noopener"
+                >View on GitHub</a
+              >
+            </article>
+
+            <article class="card cloud">
+              <span class="kind">CLOUD</span>
+              <h3>AWS Microservices Project</h3>
+              <p>
+                An application split into independently deployable microservices
+                on AWS, with automated CI/CD pipelines that build, validate and
+                deploy each service.
+              </p>
+              <ul class="tags">
+                <li>AWS</li>
+                <li>Microservices</li>
+                <li>CI/CD</li>
+              </ul>
+              <a
+                class="repo"
+                href="https://github.com/Ujwal-007/aws-microservices-project"
+                target="_blank"
+                rel="noopener"
+                >View on GitHub</a
+              >
+            </article>
+
+            <article class="card cloud">
+              <span class="kind">CLOUD</span>
+              <h3>Clickstream Data Pipeline</h3>
+              <p>
+                An automated AWS pipeline that ingests, structures and prepares
+                clickstream data for analytical queries.
+              </p>
+              <ul class="tags">
+                <li>AWS</li>
+                <li>Data pipeline</li>
+                <li>Analytics</li>
+              </ul>
+              <a
+                class="repo"
+                href="https://github.com/Ujwal-007/Data-Pipeline-to-Support-Analyzing-Clickstream-Data-with-AWS"
+                target="_blank"
+                rel="noopener"
+                >View on GitHub</a
+              >
+            </article>
+
+            <article class="card cloud">
+              <span class="kind">CLOUD</span>
+              <h3>Cloud Security Builder</h3>
+              <p>
+                Least-privilege access, network isolation and hardening for an
+                AWS environment.
+              </p>
+              <ul class="tags">
+                <li>AWS</li>
+                <li>IAM</li>
+                <li>Security</li>
+              </ul>
+              <a
+                class="repo"
+                href="https://github.com/Ujwal-007/Cloud-Security-Builder"
+                target="_blank"
+                rel="noopener"
+                >View on GitHub</a
+              >
+            </article>
+
+            <article class="card mern">
+              <span class="kind">MERN</span>
+              <h3>Nepal Nirvana</h3>
+              <p>
+                My B.Sc. CSIT capstone: a full-stack platform with backend APIs,
+                database schemas, secure user workflows and a responsive
+                interface.
+              </p>
+              <ul class="tags">
+                <li>Full-stack</li>
+                <li>Capstone</li>
+                <li>REST API</li>
+              </ul>
+              <a
+                class="repo"
+                href="https://github.com/Ujwal-007/NepalNirvana"
+                target="_blank"
+                rel="noopener"
+                >View on GitHub</a
+              >
+            </article>
+
+            <article class="card mern">
+              <span class="kind">MERN</span>
+              <h3>Teamboard</h3>
+              <p>
+                A collaborative task-tracking workspace built with the MERN
+                stack, with REST APIs and persistent storage.
+              </p>
+              <ul class="tags">
+                <li>MongoDB</li>
+                <li>Express</li>
+                <li>React</li>
+                <li>Node.js</li>
+              </ul>
+              <a
+                class="repo"
+                href="https://github.com/Ujwal-007/Teamboard-mern"
+                target="_blank"
+                rel="noopener"
+                >View on GitHub</a
+              >
+            </article>
+          </div>
+          <p class="more">
+            <a
+              class="btn line"
+              href="https://github.com/Ujwal-007"
+              target="_blank"
+              rel="noopener"
+              >See all repositories on GitHub</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <!-- 5. CONTACT -->
+      <section class="contact" id="contact" aria-labelledby="contact-title">
+        <div class="wrap">
+          <p class="label">Contact</p>
+          <h2 class="title" id="contact-title">Let’s work together</h2>
+          <p>
+            I’m open to internships, junior roles and projects on the cloud or
+            web side. The quickest way to reach me is email.
+          </p>
+          <address style="font-style: normal">
+            <div class="who">Ujwal Puri</div>
+            <a class="mail" href="mailto:ujwalpuri610@gmail.com"
+              >ujwalpuri610@gmail.com</a
+            >
+          </address>
+          <ul class="icons">
+            <li>
+              <a href="mailto:ujwalpuri610@gmail.com"
+                ><svg aria-hidden="true"><use href="#i-mail" /></svg>Email</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/ujwal-puri-96b2942a8/"
+                target="_blank"
+                rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-in" /></svg>LinkedIn</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://github.com/Ujwal-007"
+                target="_blank"
+                rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-gh" /></svg>GitHub</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://wa.me/9779860330064"
+                target="_blank"
+                rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-wa" /></svg>WhatsApp</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/ujwall_007/"
+                target="_blank"
+                rel="noopener"
+                ><svg aria-hidden="true"><use href="#i-ig" /></svg>Instagram</a
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">© 2026 Ujwal Puri · Built with HTML5 &amp; CSS3</div>
+    </footer>
+
+    <!-- Optional enhancement: close the mobile menu after choosing a link. The page works without this. -->
+    <script>
+      document.querySelectorAll("nav a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          document.getElementById("menu").checked = false;
+        });
+      });
+    </script>
+  </body>
+</html>
